@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add New Team | Admin | EUI Sports</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  <style>
+    body {
+      background-color: #f4f8fc;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background-color: rgb(26, 74, 30);
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+    }
+
+    .form-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+    }
+
+    .btn-save {
+      background-color: rgb(26, 74, 30);
+      color: white;
+    }
+
+    .btn-save:hover {
+      background-color: #1f5f27;
+    }
+
+    .page-title {
+      margin-top: 30px;
+      color: #1a4a1e;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="admin_dashboard.php">
+        <img src="EUI-LOGO.png" alt="EUI Logo" width="40" class="me-2">
+        <span class="fw-semibold text-light">EUI Sports Admin</span>
+      </a>
+      <div class="ms-auto">
+        <a href="logout.php" class="nav-link fw-semibold">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h3 class="text-center page-title">➕ Add New Team</h3>
+
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="form-box">
+          <form action="add_team_process.php" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label for="team_name" class="form-label">Team Name</label>
+              <input type="text" class="form-control" id="team_name" name="team_name" placeholder="e.g. Engineering FC" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="coach" class="form-label">Coach / Team Manager</label>
+              <input type="text" class="form-control" id="coach" name="coach" placeholder="e.g. Mr. James Daniel" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="sport" class="form-label">Sport Type</label>
+              <select class="form-select" id="sport" name="sport" required>
+                <option value="">-- Select Sport --</option>
+                <option value="Football">Football</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Volleyball">Volleyball</option>
+                <option value="Lawn Tennis">Lawn Tennis</option>
+              </select>
+            </div>
+
+            <!-- <div class="mb-3">
+              <label for="logo" class="form-label">Upload Team Logo (optional)</label>
+              <input type="file" class="form-control" id="logo" name="logo" accept="image/*">
+            </div> -->
+
+            <div class="mb-3">
+              <label for="notes" class="form-label">Team Description / Notes (optional)</label>
+              <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="e.g. Freshers team, defending champions, etc."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-save w-100">Save Team</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

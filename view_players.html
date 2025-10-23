@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View Players | Admin | EUI Sports</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  <style>
+    body {
+      background-color: #f4f8fc;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background-color: rgb(26, 74, 30);
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+    }
+
+    .page-title {
+      margin-top: 30px;
+      color: #1a4a1e;
+      font-weight: 600;
+    }
+
+    .table thead {
+      background-color: #1a4a1e;
+      color: #fff;
+    }
+
+    .action-icons i {
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .action-icons .bi-pencil-square {
+      color: #0d6efd;
+    }
+
+    .action-icons .bi-trash {
+      color: #dc3545;
+    }
+
+    .action-icons i:hover {
+      opacity: 0.8;
+    }
+
+    #playerSearch {
+      max-width: 400px;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="admin_dashboard.php">
+        <img src="EUI-LOGO.png" alt="EUI Logo" width="40" class="me-2">
+        <span class="fw-semibold text-light">EUI Sports Admin</span>
+      </a>
+      <div class="ms-auto">
+        <a href="logout.php" class="nav-link fw-semibold">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container">
+    <h3 class="text-center page-title">🏅 Registered Players</h3>
+
+    <!-- Filter/Search Input -->
+    <div class="input-group mt-4 mb-3" id="playerSearch">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search players by name, team, sport, etc..." />
+      <span class="input-group-text bg-success text-white"><i class="bi bi-search"></i></span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive mb-5">
+      <table class="table table-bordered table-hover bg-white shadow-sm" id="playersTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player Name</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Team</th>
+            <th>Sport</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Daniel Johnson</td>
+            <td>Male</td>
+            <td>Computer Science</td>
+            <td>Tech Warriors</td>
+            <td>Football</td>
+            <td class="action-icons">
+              <a href="edit_player.php?id=1"><i class="bi bi-pencil-square"></i></a>
+              <a href="delete_player.php?id=1" onclick="return confirm('Are you sure you want to delete this player?');"><i class="bi bi-trash"></i></a>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Grace Osayande</td>
+            <td>Female</td>
+            <td>Nursing</td>
+            <td>Volley Queens</td>
+            <td>Volleyball</td>
+            <td class="action-icons">
+              <a href="edit_player.php?id=2"><i class="bi bi-pencil-square"></i></a>
+              <a href="delete_player.php?id=2" onclick="return confirm('Are you sure you want to delete this player?');"><i class="bi bi-trash"></i></a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Filter Script -->
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const table = document.getElementById("playersTable").getElementsByTagName("tbody")[0];
+
+    searchInput.addEventListener("keyup", function () {
+      const filter = searchInput.value.toLowerCase();
+      const rows = table.getElementsByTagName("tr");
+
+      for (let i = 0; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName("td");
+        let match = false;
+
+        for (let j = 1; j < cells.length - 1; j++) {
+          if (cells[j].textContent.toLowerCase().includes(filter)) {
+            match = true;
+            break;
+          }
+        }
+
+        rows[i].style.display = match ? "" : "none";
+      }
+    });
+  </script>
+</body>
+</html>
